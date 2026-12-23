@@ -41,6 +41,10 @@ final class Plugin
                     implode(', ', $missing),
                 )) . '</p></div>';
             });
+
+            return;
         }
+        Storefront::register();
+        Sync::register();
     }
 }

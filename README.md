@@ -7,24 +7,40 @@ the importer mirrors stores from Shopify, BigCommerce, Squarespace, Wix, Magento
 Square into WooCommerce, and must enforce everything the source store enforced. Where WooCommerce can't hold
 a concern natively, a companion plugin like this one holds it, one plugin per concern.
 
-## Scope
+## What it does
 
-- Translated products, variations, attributes and categories linked through Polylang.
-- Stock and prices synced across translations.
-- Cart, checkout and emails in the visitor's language.
-- Prices per currency, with orders in the customer's currency.
+- **Translatable shop.** Products, variations, product categories, tags and attribute terms become translatable in
+  Polylang, beside pages and posts.
+- **Shared goods.** A product and its translations are the same goods. Saving one, or a stock change from an
+  order, a refund or the stock screen, copies its prices, sale dates, SKU, stock, tax and shipping fields to the
+  others. Names, descriptions and slugs stay per language. Translations may share a SKU.
+- **Variations.** Linking two products links their variations: by attributes once each term is translated, then
+  by SKU, then in order.
+- **In the visitor's language.** The shop, cart, checkout, account, terms and returns pages resolve to their
+  translation. Cart lines show the product in the current language, whatever language it was added in. Each
+  order records its language (`_wcpl_language`).
+- **Currencies** are issue #2, a design decision still open.
 
-## Contract
+## PHP API
 
-- A stable data model and a PHP API the importer writes into idempotently: an unchanged source causes zero
-  writes.
-- Usable on its own as a WooCommerce plugin, with an admin UI to view and edit its records.
-- Requires WooCommerce and Polylang; it does nothing until they are active.
+```php
+use WooPolylang\Wp\Translations;
+
+Translations::link(['en' => 41, 'fr-CA' => 57]);   // products, pages or posts; true when it wrote anything
+Translations::linkTerms(['en' => 12, 'fr' => 19]); // categories, tags, attribute terms
+Translations::of(57);                               // ['en' => 41, 'fr' => 57]
+Translations::slug('fr-BE');                        // the site's language for a source's code: 'fr'
+```
+
+A language may be given as the site's slug, a locale (`fr_CA`) or a BCP 47 tag (`fr-CA`). An exact match wins;
+otherwise the same primary language does. Linking what is already linked writes nothing. When linking
+products, the first one given is the source of the shared fields.
 
 ## Status
 
-Scaffold: the plugin boots, checks its required plugins and runs the full quality gate. The features above
-are tracked on its Deck card (http://192.168.1.12/index.php/apps/deck/board/3/card/398).
+Built: translatable products and terms, shared-field and stock sync, variation linking, pages, cart and order
+language, with unit tests. Still to do: an end-to-end run on WordPress, WooCommerce and Polylang, and currencies
+(#2).
 
 ## Development
 
