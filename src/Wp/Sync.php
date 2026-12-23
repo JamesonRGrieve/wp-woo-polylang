@@ -110,10 +110,9 @@ final class Sync
         $values = [];
         foreach (Shared::PROPS as $prop) {
             $getter = 'get_' . $prop;
-            if (is_callable([$product, $getter])) {
-                $value = $product->{$getter}('edit');
-                $values[$prop] = $value instanceof \WC_DateTime ? $value->getTimestamp() : $value;
-            }
+            // Every name in Shared::PROPS is a WC_Product getter.
+            $value = $product->{$getter}('edit');
+            $values[$prop] = $value instanceof \WC_DateTime ? $value->getTimestamp() : $value;
         }
 
         return $values;

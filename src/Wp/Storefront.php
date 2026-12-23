@@ -60,7 +60,9 @@ final class Storefront
             return $taxonomies;
         }
         foreach (['product_cat', 'product_tag', ...wc_get_attribute_taxonomy_names()] as $taxonomy) {
-            $taxonomies[$taxonomy] = $taxonomy;
+            if (is_string($taxonomy)) {
+                $taxonomies[$taxonomy] = $taxonomy;
+            }
         }
 
         return $taxonomies;
