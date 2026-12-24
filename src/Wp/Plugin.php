@@ -46,5 +46,6 @@ final class Plugin
         }
         Storefront::register();
         Sync::register();
+        SameGoods::register();
     }
 }

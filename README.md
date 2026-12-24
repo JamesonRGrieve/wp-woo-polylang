@@ -19,7 +19,11 @@ a concern natively, a companion plugin like this one holds it, one plugin per co
 - **In the visitor's language.** The shop, cart, checkout, account, terms and returns pages resolve to their
   translation. Cart lines show the product in the current language, whatever language it was added in. Each
   order records its language (`_wcpl_language`).
-- **Currencies** are issue #2, a design decision still open.
+- **One rule for every language.** A selling plan, discount rule, price list or catalog of the companion plugins
+  that names a product or category holds for its translations too. Other plugins can ask through the filters
+  `wp_woo_same_products` (IDs, product ID) and `wp_woo_same_categories` (IDs).
+- **Currencies** are left to WPML's free WooCommerce Multilingual & Multicurrency plugin, which has a mode without
+  the paid WPML. Whether it runs well beside Polylang isn't tested yet (#2).
 
 ## PHP API
 
@@ -39,8 +43,8 @@ products, the first one given is the source of the shared fields.
 ## Status
 
 Built: translatable products and terms, shared-field and stock sync, variation linking, pages, cart and order
-language, with unit tests. Still to do: an end-to-end run on WordPress, WooCommerce and Polylang, and currencies
-(#2).
+language, with unit tests. Still to do: an end-to-end run on WordPress, WooCommerce and Polylang, and a run with the
+multi-currency plugin (#2).
 
 ## Development
 
