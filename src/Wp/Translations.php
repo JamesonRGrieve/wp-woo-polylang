@@ -41,7 +41,11 @@ final class Translations
         return new Languages($languages);
     }
 
-    /** The site's slug for a language code; throws when the site has no such language. */
+    /**
+     * The site's slug for a language code; throws when the site has no such language.
+     *
+     * @api
+     */
     public static function slug(string $code): string
     {
         return self::languages()->match($code) ?? throw new InvalidArgumentException("The site has no language matching \"{$code}\".");
@@ -68,6 +72,8 @@ final class Translations
 
     /**
      * Links posts as translations of each other; returns whether anything was written.
+     *
+     * @api
      *
      * @param array<string, int> $posts language code → post ID; the first is the source of shared product fields
      */
@@ -100,6 +106,8 @@ final class Translations
 
     /**
      * Links terms as translations of each other; returns whether anything was written.
+     *
+     * @api
      *
      * @param array<string, int> $terms language code → term ID
      */
