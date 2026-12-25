@@ -131,10 +131,11 @@ def both(shop: Shop) -> None:
     )
     key = at(who.store("cart")[1], "items", 1, "key")
     who.store("cart/remove-item", {"key": key})
+    who.page(shop.id["lampe"])
     status, answer = who.pay()
     shop.check("without the second it is sold", passed=status == 200, found=answer)
     language = shop.php(f"echo wc_get_order({at(answer, 'order_id') or 0})->get_meta('_wcpl_language');")
-    shop.check("the order knows its language", passed=language == "en", found=language)
+    shop.check("the order knows its language", passed=language == "fr", found=language)
 
 
 def spoken(shop: Shop) -> None:

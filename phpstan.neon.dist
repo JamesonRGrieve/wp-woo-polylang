@@ -13,6 +13,7 @@ parameters:
     bootstrapFiles:
         # Polylang's public functions, stubbed: the plugin calls them only once Polylang is active.
         - stubs/polylang.php
+        - stubs/polylang-model.php
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
         - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
         - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
