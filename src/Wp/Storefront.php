@@ -114,8 +114,7 @@ final class Storefront
     /** The language of the visitor's last page: the block checkout's request is in none, but Polylang's cookie comes with it. */
     private static function lastLanguage(): ?string
     {
-        $name = defined('PLL_COOKIE') ? constant('PLL_COOKIE') : null;
-        $language = is_string($name) && is_string($_COOKIE[$name] ?? null) ? sanitize_key($_COOKIE[$name]) : '';
+        $language = is_string($_COOKIE[PLL_COOKIE] ?? null) ? sanitize_key($_COOKIE[PLL_COOKIE]) : '';
 
         return in_array($language, pll_languages_list(), true) ? $language : null;
     }

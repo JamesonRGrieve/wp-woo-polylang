@@ -5,6 +5,9 @@
 // The Polylang functions this plugin calls (Polylang 3.x's public API, includes/api.php), for static analysis
 // only: the plugin calls them only once Polylang is active. Signatures follow Polylang's own docblocks.
 
+/** The name of the cookie that remembers the visitor's language. */
+const PLL_COOKIE = 'pll_language';
+
 /**
  * @param array<string, mixed> $args
  * @return list<string>|list<mixed>
