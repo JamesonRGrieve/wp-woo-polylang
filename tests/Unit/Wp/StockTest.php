@@ -69,6 +69,8 @@ final class StockTest extends ShopTestCase
 
     public function testABlockOrderIsInTheLanguageOfTheLastPage(): void
     {
+        $language = PLL()->curlang;
+        PLL()->curlang = null; // as in the Store API
         $order = new \WC_Order();
         $_COOKIE['pll_language'] = 'fr';
         do_action('woocommerce_store_api_checkout_update_order_meta', $order);
@@ -79,6 +81,7 @@ final class StockTest extends ShopTestCase
         do_action('woocommerce_store_api_checkout_update_order_meta', $other);
         self::assertSame('', $other->get_meta('_wcpl_language'), 'no such language');
         unset($_COOKIE['pll_language']);
+        PLL()->curlang = $language;
     }
 
     private static function database(): \wpdb

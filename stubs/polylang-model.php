@@ -21,6 +21,7 @@ namespace {
     class PLL_Base
     {
         public PLL_Model $model;
+        public ?object $curlang;
     }
 
     function PLL(): PLL_Base {}
