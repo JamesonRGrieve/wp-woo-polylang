@@ -45,19 +45,16 @@ final class Sync
         }
     }
 
+    /** The translations' stock changed in the same statement; now their status and what WooCommerce derives from it follow. */
     public static function stock(mixed $product): void
     {
         if (!$product instanceof WC_Product || self::$running || !$product->managing_stock()) {
             return;
         }
-        $quantity = $product->get_stock_quantity();
         self::$running = true;
         try {
             foreach (self::translations($product->get_id()) as $id) {
-                $translation = wc_get_product($id);
-                if ($translation instanceof WC_Product && $translation->managing_stock() && $translation->get_stock_quantity() !== $quantity) {
-                    wc_update_product_stock($translation, $quantity, 'set');
-                }
+                Stock::copy($product->get_id(), $id);
             }
         } finally {
             self::$running = false;
@@ -84,6 +81,11 @@ final class Sync
                 if ($changes === []) {
                     continue;
                 }
+                // The number of units isn't written as it was read here: a sale may have changed it since.
+                $restock = array_key_exists('stock_quantity', $changes) && $product->managing_stock();
+                if ($restock) {
+                    unset($changes['stock_quantity']);
+                }
                 foreach ($changes as $prop => $value) {
                     $setter = 'set_' . $prop;
                     try {
@@ -94,7 +96,12 @@ final class Sync
                         wc_get_logger()->warning(sprintf('Product %d: %s not copied to translation %d: %s', $id, $prop, $translationId, $e->getMessage()), ['source' => 'wp-woo-polylang']);
                     }
                 }
-                $translation->save();
+                if ($changes !== []) {
+                    $translation->save();
+                }
+                if ($restock) {
+                    Stock::copy($id, $translationId);
+                }
                 $changed = true;
             }
         } finally {

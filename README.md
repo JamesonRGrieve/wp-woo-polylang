@@ -14,6 +14,8 @@ a concern natively, a companion plugin like this one holds it, one plugin per co
 - **Shared goods.** A product and its translations are the same goods. Saving one, or a stock change from an
   order, a refund or the stock screen, copies its prices, sale dates, SKU, stock, tax and shipping fields to the
   others. Names, descriptions and slugs stay per language. Translations may share a SKU.
+- **One stock.** A sale lowers every language at once, a checkout counts what checkouts in other languages hold, and a
+  cart with the product in two languages needs enough units for both.
 - **Variations.** Linking two products links their variations: by attributes once each term is translated, then
   by SKU, then in order.
 - **In the visitor's language.** The shop, cart, checkout, account, terms and returns pages resolve to their
@@ -43,8 +45,8 @@ products, the first one given is the source of the shared fields.
 ## Status
 
 Built: translatable products and terms, shared-field and stock sync, variation linking, pages, cart and order
-language, with unit tests. Still to do: an end-to-end run on WordPress, WooCommerce and Polylang, and a run with the
-multi-currency plugin (#2).
+language, with unit tests; `tools/site-test.sh` checks them on a real WordPress, WooCommerce and Polylang. Still to do: a
+run with the multi-currency plugin (#2).
 
 ## Development
 
