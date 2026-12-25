@@ -42,6 +42,10 @@ final class Plugin
 
             return;
         }
+        // Until the site has a language, Polylang leaves its functions out of the pages: there is nothing to translate into.
+        if (did_action('pll_init') === 0) {
+            return;
+        }
         Storefront::register();
         Sync::register();
         Stock::register();

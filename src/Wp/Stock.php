@@ -54,8 +54,10 @@ final class Stock
         $id = (int) $productId;
         if (self::$source !== null) {
             return $wpdb->prepare(
-                "UPDATE {$wpdb->postmeta} copy JOIN {$wpdb->postmeta} source ON source.post_id = %d AND source.meta_key = '_stock'"
+                "UPDATE %i copy JOIN %i source ON source.post_id = %d AND source.meta_key = '_stock'"
                 . " SET copy.meta_value = source.meta_value WHERE copy.post_id = %d AND copy.meta_key = '_stock'",
+                $wpdb->postmeta,
+                $wpdb->postmeta,
                 self::$source,
                 $id,
             );
@@ -99,7 +101,7 @@ final class Stock
                     /* translators: 1: product name, 2: how many units */
                     __('Your cart has %1$s in more than one language, and only %2$s are left in all. Please lower the quantity.', 'wp-woo-polylang'),
                     $product->get_name(),
-                    wc_format_stock_quantity_for_display($left, $product),
+                    (string) max(0.0, $left),
                 )), 'error');
             }
         }
